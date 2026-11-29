@@ -1,0 +1,43 @@
+name: DOOM Web CI
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: Validate web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check doomgeneric.js
+          node --check assets/js/interface.js
+      - name: Validate required runtime files
+        run: |
+          test -s index.html
+          test -s doomgeneric.js
+          test -s doomgeneric.wasm
+          test -s doomgeneric.data
+          test -s assets/css/style.css
+          test -s assets/js/interface.js
+      - name: Validate WebAssembly binary
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          wasm = Path("doomgeneric.wasm").read_bytes()
+          assert wasm[:4] == b"\x00asm", "Invalid WebAssembly magic header"
+          print(f"WebAssembly OK: {len(wasm):,} bytes")
+          PY
+      - name: Verify page references runtime
+        run: |
+          grep -q 'doomgeneric.js' index.html
+          grep -q 'id="canvas"' index.html
+          grep -q 'assets/css/style.css' index.html
