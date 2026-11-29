@@ -1,6 +1,6 @@
-# 🎮 DOOM Arcade — Desenvolvimento Assistido por IA e CI/CD
+# 🎮 DOOM Arcade — Desenvolvimento Colaborativo com IA e CI/CD
 
-Uma experiência clássica de **DOOM rodando diretamente no navegador**, com uma interface personalizada no estilo arcade. Este repositório também é um experimento prático de **desenvolvimento colaborativo com GPT como assistente de programação**, utilizando branches, Pull Requests e validações automatizadas antes de integrar alterações à branch `main`.
+Um projeto que coloca **DOOM para rodar diretamente no navegador**, com uma interface personalizada no estilo arcade. Além do jogo, este repositório registra uma experiência prática de desenvolvimento em conjunto: a implementação inicial e o primeiro deploy foram realizados pelo desenvolvedor; em uma etapa posterior, o GPT foi utilizado como assistente para evoluir o design, criar automações de CI/CD e documentar o fluxo de trabalho.
 
 <p align="center">
   <a href="https://andradevinicius742.github.io/doom-web/"><strong>▶ JOGAR DOOM ARCADE</strong></a>
@@ -11,14 +11,13 @@ Uma experiência clássica de **DOOM rodando diretamente no navegador**, com uma
   <a href="https://github.com/AndradeVinicius742/doom-web/actions/workflows/deploy.yml"><img src="https://github.com/AndradeVinicius742/doom-web/actions/workflows/deploy.yml/badge.svg" alt="Deploy no GitHub Pages"></a>
 </p>
 
-## 🚀 Objetivos do projeto
+## 🚀 Sobre o projeto
 
-Este projeto possui dois objetivos principais:
+O projeto começou com o objetivo de executar DOOM no navegador. A implementação do jogo, a preparação do runtime para WebAssembly e a publicação da primeira versão no GitHub Pages foram realizadas pelo desenvolvedor.
 
-1. **Executar e publicar DOOM no navegador**, mantendo o runtime original baseado em Emscripten/WebAssembly e desenvolvendo uma interface personalizada ao redor dele.
-2. **Demonstrar um fluxo de desenvolvimento assistido por IA**, no qual o GPT auxilia na implementação e no raciocínio técnico, enquanto o GitHub oferece controle de versão, revisão e verificações automatizadas antes que as alterações cheguem à branch principal.
+Com a primeira versão já publicada, o GPT entrou como assistente em uma segunda etapa: ajudou a revisar e reformular a interface visual, implementar os componentes da experiência arcade e criar os workflows de CI/CD do GitHub Actions.
 
-A proposta não é permitir que uma IA faça alterações sem supervisão. A ideia é utilizá-la como parceira de desenvolvimento dentro de um processo em que cada mudança possa ser inspecionada, validada e aprovada por uma pessoa.
+A proposta é demonstrar como uma pessoa desenvolvedora pode utilizar IA para acelerar tarefas específicas sem abrir mão do controle sobre o código: as alterações ficam em branches, passam por Pull Requests e podem ser verificadas automaticamente antes de chegar à `main`.
 
 ## 🕹️ Projeto publicado
 
@@ -28,59 +27,91 @@ A proposta não é permitir que uma IA faça alterações sem supervisão. A ide
 
 | Tecnologia | Utilização |
 |---|---|
-| C / DOOM Generic | Runtime original do jogo |
-| Emscripten | Compilação do código nativo para a web |
-| WebAssembly (WASM) | Execução da engine no navegador |
+| DOOM Generic | Base do port do jogo |
+| C / Emscripten | Código do jogo e compilação para a plataforma web |
+| WebAssembly (WASM) | Execução do runtime no navegador |
 | JavaScript | Integração do runtime e interações da interface |
 | HTML5 Canvas | Área de renderização do jogo |
 | HTML / CSS | Interface arcade e layout responsivo |
+| GitHub | Repositório, branches e Pull Requests |
 | GitHub Actions | Validação automatizada e publicação |
-| GPT | Assistente de IA para planejamento, apoio à implementação e análise técnica |
+| GPT | Assistente utilizado na evolução do design, criação das automações e documentação |
 
-## 🔄 Como funciona o fluxo de desenvolvimento
+## 👥 Divisão das contribuições
 
-As alterações são desenvolvidas em uma branch separada. Em seguida, é aberto um Pull Request direcionado à `main`. Nesse momento, as mudanças podem ser revisadas e o workflow de CI executa as verificações configuradas. A integração acontece somente depois da revisão e aprovação humana.
+O desenvolvimento foi realizado em etapas, com responsabilidades distintas.
+
+### 👨‍💻 Desenvolvedor — implementação inicial do jogo
+
+- Preparação do ambiente de desenvolvimento no Garuda Linux.
+- Preparação e implementação da versão do DOOM Generic para execução no navegador.
+- Trabalho com a compilação do projeto para WebAssembly utilizando Emscripten.
+- Organização dos arquivos necessários para executar o jogo no browser.
+- Configuração do GitHub Pages e realização do primeiro deploy.
+- Testes iniciais para validar que o jogo estava funcionando na versão publicada.
+
+### 🤖 GPT — evolução da interface e automação
+
+Depois que a primeira versão já estava publicada, o GPT foi utilizado como assistente para:
+
+- Analisar a estrutura existente do projeto.
+- Corrigir e reformular o design, criando a experiência visual no estilo arcade.
+- Implementar ajustes na interface utilizando HTML, CSS e JavaScript.
+- Criar o workflow de CI para validar alterações.
+- Criar o workflow de CD para automatizar a publicação no GitHub Pages.
+- Apoiar a investigação de erros, a revisão das mudanças e a documentação do projeto.
+
+**A autoria e a responsabilidade pelo projeto continuam com o desenvolvedor.** O GPT atuou como ferramenta de apoio em tarefas delimitadas; as alterações são revisadas e a decisão de integrá-las é humana.
+
+## 🔄 Fluxo de desenvolvimento colaborativo
+
+O fluxo adotado para as melhorias assistidas por IA evita fazer alterações diretamente na branch principal. O trabalho é feito em uma branch separada e proposto por Pull Request. As verificações automatizadas ajudam a identificar problemas antes da integração.
 
 ```mermaid
 flowchart TD
-    A[Demanda ou melhoria] --> B[Planejamento e implementação com apoio do GPT]
-    B --> C[Branch de funcionalidade ou documentação]
-    C --> D[Pull Request para main]
-    D --> E[Validação automatizada com GitHub Actions]
-    E --> F{Verificações aprovadas e código revisado?}
-    F -- Não --> G[Corrigir pontos encontrados e atualizar a branch]
-    G --> D
-    F -- Sim --> H[Aprovação humana e merge]
-    H --> I[Workflow de publicação]
-    I --> J[GitHub Pages]
+    A[Desenvolvedor implementa o DOOM] --> B[Compilação para WebAssembly]
+    B --> C[Primeiro deploy no GitHub Pages]
+    C --> D[GPT auxilia na evolução do design]
+    D --> E[GPT auxilia na criação dos workflows CI/CD]
+    E --> F[Alterações em branch separada]
+    F --> G[Pull Request para main]
+    G --> H[GitHub Actions executa as validações]
+    H --> I{Validações e revisão concluídas?}
+    I -- Não --> J[Ajustes na branch]
+    J --> G
+    I -- Sim --> K[Aprovação humana e merge]
+    K --> L[Deploy no GitHub Pages]
 ```
 
-### 🤖 GPT como assistente de desenvolvimento
+### 🤖 Como o GPT participa do desenvolvimento
 
-O GPT é utilizado como um assistente colaborativo durante diferentes etapas do desenvolvimento. De acordo com a necessidade, ele pode ajudar a:
+O GPT funciona como um assistente técnico, não como substituto do desenvolvedor. Neste projeto, sua participação foi concentrada na etapa posterior ao primeiro deploy.
 
-- Dividir uma funcionalidade ou melhoria em etapas de implementação.
-- Explicar o código existente e sugerir alterações.
-- Elaborar ou modificar HTML, CSS, JavaScript e workflows do GitHub Actions.
-- Investigar erros e ajudar a interpretar os resultados das validações.
-- Preparar a documentação e descrever as mudanças propostas em um Pull Request.
+O uso do assistente inclui:
 
-**A decisão final continua sendo humana.** O desenvolvedor define o objetivo, revisa as alterações (*diff*), testa o resultado e decide se o Pull Request deve ser integrado. O apoio do GPT não substitui a revisão de código nem a responsabilidade sobre o projeto.
+- Entender a estrutura e o funcionamento do código existente.
+- Propor e implementar melhorias na interface.
+- Criar e ajustar arquivos de automação do GitHub Actions.
+- Ajudar a interpretar erros e resultados das validações.
+- Preparar documentação técnica e descrições de Pull Requests.
 
-### 🌿 Estratégia de branches e Pull Requests
+O desenvolvedor define o que será feito, acompanha a implementação, revisa o *diff*, testa o resultado e decide se as alterações serão integradas à `main`.
 
-- `main`: branch estável, utilizada como base da versão publicada.
-- `feat/*`, `docs/*` e outras branches específicas: desenvolvimento isolado de funcionalidades e mudanças.
-- **Pull Requests:** ponto de revisão das alterações antes da integração à `main`.
-- **GitHub Actions:** executa verificações automatizadas e fornece retorno sobre as mudanças propostas.
+### 🌿 Branches e Pull Requests
 
-O workflow de CI está configurado para executar em Pull Requests direcionados à `main`, além de pushes para `main` e `feat/**`. A decisão de integração permanece sob revisão humana. Para tornar a aprovação das verificações um requisito obrigatório de merge, é necessário configurar uma regra de proteção de branch ou um *ruleset* para a `main`.
+- `main`: branch principal, que representa a versão estável do projeto.
+- `feat/*`: branches para melhorias e novas funcionalidades.
+- `docs/*`: branches para alterações de documentação.
+- **Pull Requests:** permitem revisar as alterações antes do merge.
+- **GitHub Actions:** executa verificações automatizadas e apresenta o resultado no Pull Request.
 
-## ⚙️ GitHub Actions
+O workflow de CI está configurado para executar em Pull Requests direcionados à `main`, além de pushes para `main` e `feat/**`. A aprovação humana continua fazendo parte do processo. Para tornar as verificações aprovadas um requisito obrigatório de merge, é necessário configurar uma regra de proteção de branch ou um *ruleset* para a `main`.
 
-O projeto utiliza dois workflows para automatizar etapas diferentes do processo.
+## ⚙️ GitHub Actions — CI/CD
 
-### 1. 🧪 DOOM Web CI — Validação
+Foram criados dois workflows para automatizar etapas diferentes do ciclo de entrega.
+
+### 1. 🧪 DOOM Web CI — Integração e validação
 
 Arquivo: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 
@@ -93,13 +124,13 @@ Verificações atuais:
 - **Assinatura WebAssembly:** verifica o cabeçalho mágico do arquivo WASM (`\\x00asm`).
 - **Referências no HTML:** confere se a página referencia o runtime do jogo, o canvas e a folha de estilos.
 
-### 2. 🚀 Deploy — Publicação no GitHub Pages
+### 2. 🚀 Deploy — Entrega contínua no GitHub Pages
 
 Arquivo: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
 
 É executado quando alterações são enviadas para a branch `main` ou quando iniciado manualmente. O workflow configura o GitHub Pages, prepara e envia os arquivos do site como artefato e realiza a publicação.
 
-Essa separação mantém validação e publicação como etapas distintas: a CI verifica o projeto, enquanto o workflow de deploy publica a versão que chegou à `main`.
+A separação mantém as responsabilidades claras: a CI verifica aspectos do projeto, enquanto o workflow de deploy publica a versão integrada à `main`.
 
 > **Limitações da pipeline atual:** os workflows realizam verificações estruturais e de sintaxe. Ainda não executam testes automatizados de gameplay, testes ponta a ponta em navegador (*end-to-end*), análise de vulnerabilidades de dependências ou análise estática de segurança de aplicações (SAST).
 
@@ -148,18 +179,19 @@ Clique na tela do jogo antes de utilizar o teclado.
 └── README.md
 ```
 
-Os arquivos originais do runtime Emscripten permanecem na raiz do repositório. A reformulação da interface não recompila nem substitui os binários da engine do jogo.
+Os arquivos do runtime Emscripten permanecem na raiz do repositório. A evolução da interface não recompila nem substitui os binários do jogo.
 
 ## 🗺️ Próximos passos
 
-- [x] Executar a versão de DOOM no navegador utilizando WebAssembly.
-- [x] Criar uma interface personalizada no estilo arcade.
-- [x] Adicionar validações com GitHub Actions.
+- [x] Implementar e executar DOOM no navegador utilizando WebAssembly.
+- [x] Publicar a primeira versão no GitHub Pages.
+- [x] Evoluir a interface para o estilo arcade com apoio do GPT.
+- [x] Criar validações com GitHub Actions.
 - [x] Automatizar a publicação no GitHub Pages a partir da `main`.
-- [x] Adotar um fluxo baseado em Pull Requests para revisar alterações antes do merge.
+- [x] Adotar Pull Requests para revisar alterações antes do merge.
 - [ ] Adicionar testes de verificação (*smoke tests*) ou testes ponta a ponta no navegador.
 - [ ] Integrar análise de dependências e verificações de segurança à pipeline de CI.
 
 ## 📜 Créditos e aviso
 
-DOOM é uma marca registrada da id Software. Este projeto de navegador, criado por fãs, não possui vínculo, aprovação ou patrocínio da id Software. O repositório tem finalidade técnica e educacional, como demonstração de desenvolvimento web, automação e colaboração assistida por IA.
+DOOM é uma marca registrada da id Software. Este projeto de navegador, criado para fins técnicos e educacionais, não possui vínculo, aprovação ou patrocínio da id Software.
